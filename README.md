@@ -13,7 +13,7 @@ A fractal explorer in C, drawn pixel by pixel with MiniLibX: the Mandelbrot set,
 | `./fractol julia 2` | Julia set for `c = -0.7 + 0.27015i` |
 | `./fractol julia 3` | Julia set for `c = -0.8 + 0.156i` |
 | `./fractol julia 4` | Julia set for `c = 0.37 - 0.2i` |
-| `./fractol_bonus burningship` | Burning Ship: same loop, with `|x|` and `|y|` taken before each square |
+| `./fractol_bonus burningship` | Burning Ship: same loop, with the absolute value of both parts taken before each square |
 
 Anything else prints the list of valid arguments and exits.
 
