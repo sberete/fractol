@@ -15,7 +15,7 @@
 void	mlx_hookes(t_data *fractol)
 {
 	mlx_key_hook(fractol->win, key_func, fractol);
-	mlx_hook(fractol->win, DestroyNotify, StructureNotifyMask, hook_func,
+	mlx_hook(fractol->win, DESTROY_NOTIFY, STRUCTURE_NOTIFY_MASK, hook_func,
 		fractol);
 	mlx_mouse_hook(fractol->win, mouse_func, fractol);
 }

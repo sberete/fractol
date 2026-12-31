@@ -23,7 +23,7 @@ void	fractol_init(t_data *fractol)
 	fractol->max_iter = 42;
 	fractol->zoom = 1.0;
 	mlx_key_hook(fractol->win, key_func, fractol);
-	mlx_hook(fractol->win, DestroyNotify, StructureNotifyMask, hook_func,
+	mlx_hook(fractol->win, DESTROY_NOTIFY, STRUCTURE_NOTIFY_MASK, hook_func,
 		fractol);
 	mlx_mouse_hook(fractol->win, mouse_func, fractol);
 }

@@ -42,23 +42,39 @@ Zooming in, one scroll step at a time:
 
 ## Build
 
+### Linux
+
 Needs a C compiler, `make`, and the X11 development headers:
 
 ```bash
 sudo apt install libx11-dev libxext-dev
 ```
 
-MiniLibX is cloned by the Makefile on the first build, so that first `make` needs network access.
+MiniLibX for Linux is cloned by the Makefile on the first build, so that first `make` needs network access.
+
+### macOS
+
+macOS has no X11, and 42's macOS MiniLibX is handed out on the intra rather than published on GitHub, so the Makefile does not fetch it. Download `minilibx_opengl.tgz` from the project page, then:
+
+```bash
+tar xzf minilibx_opengl.tgz
+mv minilibx_opengl_20191021 minilibx-macos
+make
+```
+
+`make` detects macOS, builds that library into `minilibx-macos/libmlx.a` and links it with `-framework OpenGL -framework AppKit`. The compiler ships with the Xcode Command Line Tools (`xcode-select --install`).
+
+The sources are portable: the key codes and the destroy event are defined for both systems in the two headers, and `mlx_destroy_display`, which only the Linux MiniLibX has, is compiled out on macOS.
+
+### Both
 
 ```bash
 make          # builds ./fractol
 make bonus    # builds ./fractol_bonus
 make clean    # removes object files
-make fclean   # removes objects, binaries and MiniLibX
+make fclean   # removes objects, binaries and the Linux MiniLibX clone
 make re       # full rebuild
 ```
-
-One caveat: the current MiniLibX declares `mlx_mouse_hook` with a `void *` parameter, while the code passes a function that takes a `t_data *`. With a recent compiler and `-Werror` that stops the build on that line; a cast on the call is enough.
 
 ## How it works
 
@@ -95,7 +111,7 @@ fractol
 
 - The iteration count is fixed at 42: deep zooms lose detail instead of gaining it.
 - In `fractol` (not the bonus), zooming is centred on the middle of the window and the mouse position is ignored.
-- The Makefile is Linux only: it clones MiniLibX for Linux and links against X11. On macOS it would need the macOS MiniLibX and its frameworks.
+- On macOS, keys react when released: the OpenGL MiniLibX routes `mlx_key_hook` to the key-up event.
 
 ## Credits
 
