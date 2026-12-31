@@ -54,11 +54,11 @@ MiniLibX for Linux is cloned by the Makefile on the first build, so that first `
 
 ### macOS
 
-macOS has no X11, and 42's macOS MiniLibX is handed out on the intra rather than published on GitHub, so the Makefile does not fetch it. Download `minilibx_opengl.tgz` from the project page, then:
+macOS has no X11, and 42's macOS MiniLibX is handed out on the intra rather than published on GitHub, so the Makefile does not fetch it. Download the macOS archive from the project page (`minilibx_macos_opengl.tar`), then:
 
 ```bash
-tar xzf minilibx_opengl.tgz
-mv minilibx_opengl_20191021 minilibx-macos
+mkdir minilibx-macos
+tar xf ~/Downloads/minilibx_macos_opengl.tar -C minilibx-macos --strip-components=1
 make
 ```
 

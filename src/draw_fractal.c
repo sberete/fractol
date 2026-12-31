@@ -37,7 +37,7 @@ static int	get_color(t_data *fractol, int i)
 						* 0)) << 8) | ((int)(ratio * 255));
 	else if (fractol->color_scheme == 1)
 		color = (((int)(ratio * 255)) << 8) | ((int)((1 - ratio) * 255));
-	else if (fractol->color_scheme == 2)
+	else
 		color = WHITE;
 	return (color);
 }
