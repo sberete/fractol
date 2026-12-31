@@ -39,6 +39,8 @@ t_complexe	julia_set(char *argv)
 {
 	t_complexe	c;
 
+	c.x = 0;
+	c.y = 0;
 	if (argv[0] == '1' && !argv[1])
 	{
 		c.x = 0.285;
